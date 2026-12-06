@@ -11,11 +11,28 @@ const session = require("express-session");
 const randomstring = require("randomstring");
 const depositRouter = require("./routes/deposit");
 
+
+
 const app = express();
 
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("MongoDB Connected"))
-    .catch((err) => console.log("MongoDB Error:", err));
+let isConnected = false;
+
+async function connectDB() {
+    if (isConnected && mongoose.connection.readyState === 1) return;
+    await mongoose.connect(process.env.MONGO_URI);
+    isConnected = true;
+    console.log("MongoDB Connected");
+}
+
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        console.error("MongoDB Connection Error:", err);
+        res.status(500).send("Database connection failed: " + err.message);
+    }
+});
 
 app.use(session({
     secret: process.env.SESSION_SECRET || randomstring.generate(),
@@ -38,6 +55,9 @@ function requireAuth(req, res, next) {
     if (!req.session.username) return res.redirect("/");
     next();
 }
+
+
+
 
 async function getUserAccounts(username) {
     const client = await Client.findOne({ username });
