@@ -1,0 +1,59 @@
+{{> header}}
+
+<h2>Open Account</h2>
+
+{{#if message}}
+<p style="color: red; font-weight: bold;">
+    {{message}}
+</p>
+{{/if}}
+
+<form action="/createAccount" method="POST">
+
+    <label>
+        <input
+            type="radio"
+            name="accountType"
+            value="Chequing">
+        Chequing
+    </label>
+
+    <br>
+
+    <label>
+        <input
+            type="radio"
+            name="accountType"
+            value="Savings">
+        Savings
+    </label>
+
+    <br><br>
+
+    <button
+        type="submit"
+        id="submitBtn"
+        disabled>
+        Submit
+    </button>
+
+</form>
+
+<br>
+
+<form action="/bank" method="GET">
+    <button type="submit">
+        Cancel
+    </button>
+</form>
+
+<script>
+const radios = document.querySelectorAll('input[name="accountType"]');
+const submitBtn = document.getElementById("submitBtn");
+
+radios.forEach(radio => {
+    radio.addEventListener("change", () => {
+        submitBtn.disabled = false;
+    });
+});
+</script>

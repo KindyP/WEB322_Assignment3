@@ -1,0 +1,63 @@
+{
+    "lastID": "0000026",
+    "0000001": {
+        "accountType": "Savings",
+        "accountBalance": 1194.33
+    },
+    "0000008": {
+        "accountType": "Chequing",
+        "accountBalance": 555.66
+    },
+    "0000010": {
+        "accountType": "Savings",
+        "accountBalance": 5050.5
+    },
+    "0000015": {
+        "accountType": "Chequing",
+        "accountBalance": 0
+    },
+    "0000016": {
+        "accountType": "Chequing",
+        "accountBalance": 0
+    },
+    "0000017": {
+        "accountType": "Savings",
+        "accountBalance": 0
+    },
+    "0000018": {
+        "accountType": "Chequing",
+        "accountBalance": 0
+    },
+    "0000019": {
+        "accountType": "Chequing",
+        "accountBalance": 0
+    },
+    "0000020": {
+        "accountType": "Chequing",
+        "accountBalance": 0
+    },
+    "0000021": {
+        "accountType": "Savings",
+        "accountBalance": 0
+    },
+    "0000022": {
+        "accountType": "Savings",
+        "accountBalance": 0
+    },
+    "0000023": {
+        "accountType": "Chequing",
+        "accountBalance": 0
+    },
+    "0000024": {
+        "accountType": "Chequing",
+        "accountBalance": 0
+    },
+    "0000025": {
+        "accountType": "Savings",
+        "accountBalance": 0
+    },
+    "0000026": {
+        "accountType": "Savings",
+        "accountBalance": 0
+    }
+}

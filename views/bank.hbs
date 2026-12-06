@@ -1,0 +1,256 @@
+{{> header}}
+
+<form action="/bank" method="POST">
+
+    <div class="user">
+        {{username}}
+        <span class="logout">
+            <a href="/logout">Logout</a>
+        </span>
+    </div>
+
+    <div class="container">
+
+        <div class="logo">
+            WEB BANK
+        </div>
+
+        <div class="menu">
+
+            <h2>Menu</h2>
+
+            <select
+                name="account"
+                id="accountNumber">
+                {{#each accounts}}
+                    <option value="{{this}}">{{this}}</option>
+                {{/each}}
+            </select>
+
+            <br><br>
+
+            <label>
+                <input
+                    type="radio"
+                    name="transaction"
+                    value="balance"
+                    {{#if (eq transaction "balance")}}checked{{else}}{{#unless transaction}}checked{{/unless}}{{/if}}>
+                Balance
+            </label>
+
+            <br><br>
+
+            <label>
+                <input
+                    type="radio"
+                    name="transaction"
+                    value="deposit"
+                    {{#if (eq transaction "deposit")}}checked{{/if}}>
+                Deposit
+            </label>
+
+            <br><br>
+
+            <label>
+                <input
+                    type="radio"
+                    name="transaction"
+                    value="openAccount"
+                    {{#if (eq transaction "openAccount")}}checked{{/if}}>
+                Open an Account
+            </label>
+
+            <br><br>
+
+            <label>
+                <input
+                    type="radio"
+                    name="transaction"
+                    value="withdrawal"
+                    {{#if (eq transaction "withdrawal")}}checked{{/if}}>
+                Withdrawal
+            </label>
+
+        </div>
+
+    </div>
+
+    {{#if message}}
+    <div class="message" id="messageBox">
+        {{message}}
+    </div>
+    {{/if}}
+
+    <div class="submit">
+        <button type="submit">
+            Submit
+        </button>
+    </div>
+
+</form>
+
+<script>
+const accountSelect = document.getElementById("accountNumber");
+const radios = document.querySelectorAll('input[name="transaction"]');
+
+function syncAccountSelect() {
+    const selected = document.querySelector('input[name="transaction"]:checked');
+    if (selected && selected.value === "openAccount") {
+        accountSelect.disabled = true;
+    } else {
+        accountSelect.disabled = false;
+    }
+}
+
+radios.forEach(radio => {
+    radio.addEventListener("change", syncAccountSelect);
+});
+
+syncAccountSelect();
+</script>
+
+<style>
+body{
+    background:#c4d0dd;
+    font-family:Arial, sans-serif;
+    margin:0;
+}
+
+.user{
+    text-align:right;
+    padding:15px;
+    font-weight:bold;
+    color:#5f7880;
+}
+
+.logout{
+    display: none;
+    margin-left: 10px;
+    color: antiquewhite;
+    font-weight: bolder;
+}
+
+.user:hover .logout{
+    display:inline;
+}
+
+.logout a{
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:30px;
+}
+
+.logo{
+    flex:1;
+
+    min-height:300px;
+
+    border:20px solid #c8ffff;
+    background:#99a5a4;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#c8ffff;
+    font-size:clamp(40px,7vw,90px);
+    font-weight:bold;
+}
+
+.menu{
+    width:250px;
+}
+
+.menu h2{
+    color:#c8ffff;
+    font-size:2rem;
+}
+
+/*.menu select{
+    width: 100%;
+    padding: 10px;
+    font-size: 22px;
+    border: 6px solid #c8ffff;
+    background: #99a5a4;
+    font-weight: bolder;
+}   */
+
+.menu select{
+    width:100%;
+    max-width:100%;
+    padding:10px;
+    font-size:clamp(16px, 2vw, 22px);
+    border:6px solid #c8ffff;
+    background:#99a5a4;
+    font-weight:bolder;
+    box-sizing:border-box;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+
+.message{
+    width:300px;
+    margin:20px auto;
+    padding:10px;
+
+    background:#bfeeee;
+
+    text-align:center;
+    color:red;
+    font-weight:bold;
+}
+
+.submit{
+    text-align:center;
+    margin-top:30px;
+}
+
+button{
+    width:220px;
+    padding:10px;
+    font-size:22px;
+    font-weight:bold;
+    color: #ffffff;
+    background: #546ae6;
+}
+
+button:hover{
+    background:#7fdede;
+    color:#2f4f4f;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px){
+
+    .container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .menu{
+        width:100%;
+        max-width:320px;
+        text-align:center;
+    }
+
+    .logo{
+        width:100%;
+        max-width:600px;
+        min-height:200px;
+    }
+}
+
+</style>

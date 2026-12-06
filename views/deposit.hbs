@@ -1,0 +1,49 @@
+{{> header}}
+
+<h2>Deposit</h2>
+
+<p>
+    Account Number:
+    {{accountNumber}}
+</p>
+
+{{#if message}}
+<p style="color: red; font-weight: bold;">
+    {{message}}
+</p>
+{{/if}}
+
+<form action="/depositMoney" method="POST">
+
+    <input
+        type="hidden"
+        name="accountNumber"
+        value="{{accountNumber}}">
+
+    <label for="amount">
+        Amount:
+    </label>
+
+    <input
+        id="amount"
+        type="number"
+        name="amount"
+        step="0.01"
+        min="0.01"
+        required>
+
+    <br><br>
+
+    <button type="submit">
+        Deposit
+    </button>
+
+</form>
+
+<br>
+
+<form action="/bank" method="GET">
+    <button type="submit">
+        Cancel
+    </button>
+</form>
