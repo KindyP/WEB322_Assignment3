@@ -18,5 +18,13 @@
   "keywords": [],
   "author": "Kindy A. Paito",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KindyP/WEB322_Assignment3.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KindyP/WEB322_Assignment3/issues"
+  },
+  "homepage": "https://github.com/KindyP/WEB322_Assignment3#readme"
 }

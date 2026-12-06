@@ -14,8 +14,4 @@ const clientSchema =
 
     });
 
-module.exports = mongoose.model(
-        "Client",
-        clientSchema,
-        "clients"
-    );
+module.exports = mongoose.model("Client", clientSchema, "clients");

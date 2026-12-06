@@ -1,8 +1,7 @@
 const mongoose =
     require("mongoose");
 
-const accountSchema =
-    new mongoose.Schema({
+const accountSchema = new mongoose.Schema({
 
         id: String,
 
@@ -12,9 +11,4 @@ const accountSchema =
 
     });
 
-module.exports =
-    mongoose.model(
-        "Account",
-        accountSchema,
-        "accounts"
-    );
+module.exports = mongoose.model("Account", accountSchema, "accounts");

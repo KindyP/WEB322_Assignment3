@@ -5,10 +5,11 @@ const Client = require("./models/Client");
 const Account = require("./models/Account");
 const express = require("express");
 const path = require("path");
-const fs = require("fs")
+const fs = require("fs");
 const { engine } = require("express-handlebars");
 const session = require("express-session");
 const randomstring = require("randomstring");
+const depositRouter = require("./routes/deposit");
 
 const app = express();
 
@@ -60,21 +61,29 @@ app.post("/login", async (req, res) => {
         const password = (req.body.password || "").trim();
 
         if (!username || !password) {
-            return res.render("login", { error: "Please enter username and password" }); }
+            return res.render("login", { error: "Please enter username and password" });
+        }
 
         const client = await Client.findOne({ username: username });
-        if (!client) {return res.render("login", { error: "Not a registered username" });}
+        if (!client) {
+            return res.render("login", { error: "Not a registered username" });
+        }
 
         if (client.password !== password) {
-            return res.render("login", { error: "Invalid password" });}
+            return res.render("login", { error: "Invalid password" });
+        }
 
         req.session.username = client.username;
         return res.redirect("/bank");
     } catch (err) {
         console.log("Login error:", err);
-        return res.render("login", { error: "Unable to process login" });}});
+        return res.render("login", { error: "Unable to process login" });
+    }
+});
 
-app.get("/logout", (req, res) => {req.session.destroy(() => res.redirect("/"));});
+app.get("/logout", (req, res) => {
+    req.session.destroy(() => res.redirect("/"));
+});
 
 // Banking Menu
 app.get("/bank", requireAuth, async (req, res) => {
@@ -161,51 +170,8 @@ app.get("/balance/:id", requireAuth, async (req, res) => {
     }
 });
 
-// Deposit
-app.get("/deposit/:id", requireAuth, async (req, res) => {
-    try {
-        const { client, accounts } = await getUserAccounts(req.session.username);
-        if (!client || !accounts.includes(req.params.id)) return res.redirect("/bank");
-
-        res.render("deposit", {
-            accountNumber: req.params.id,
-            message: null,
-            showTopNav: true
-        });
-    } catch (err) {
-        console.log("Deposit GET error:", err);
-        res.redirect("/bank");
-    }
-});
-
-app.post("/depositMoney", requireAuth, async (req, res) => {
-    try {
-        if (req.body.cancel !== undefined) return res.redirect("/bank");
-
-        const { accountNumber } = req.body;
-        const amount = Number(req.body.amount);
-        const { client, accounts } = await getUserAccounts(req.session.username);
-        if (!client || !accounts.includes(accountNumber)) return res.redirect("/bank");
-
-        const account = await Account.findOne({ id: accountNumber });
-        if (!account) return res.redirect("/bank");
-
-        if (Number.isNaN(amount) || amount <= 0) {
-            return res.render("deposit", {
-                accountNumber,
-                message: "Enter a valid deposit amount",
-                showTopNav: true
-            });
-        }
-
-        account.accountBalance = Number((Number(account.accountBalance) + amount).toFixed(2));
-        await account.save();
-        res.redirect(`/balance/${accountNumber}`);
-    } catch (err) {
-        console.log("Deposit POST error:", err);
-        res.redirect("/bank");
-    }
-});
+// Deposit Router
+app.use("/", depositRouter);
 
 // Withdrawal
 app.get("/withdrawal/:id", requireAuth, async (req, res) => {
