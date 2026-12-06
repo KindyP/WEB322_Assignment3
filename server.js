@@ -11,8 +11,6 @@ const session = require("express-session");
 const randomstring = require("randomstring");
 const depositRouter = require("./routes/deposit");
 
-
-
 const app = express();
 
 let isConnected = false;
@@ -55,9 +53,6 @@ function requireAuth(req, res, next) {
     if (!req.session.username) return res.redirect("/");
     next();
 }
-
-
-
 
 async function getUserAccounts(username) {
     const client = await Client.findOne({ username });
